@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <title>Royal 21 — Multiplayer Blackjack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♠</span><span>ROYAL <b>21</b><small>PRIVATE BLACKJACK CLUB</small></span></a>
+    <div class="top-actions"><span id="connection" class="connection"><i></i> Offline</span><button id="logoutBtn" class="btn ghost hidden">Keluar</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> PRIVATE TABLE · UP TO 7 PLAYERS</div>
+        <h1>One table.<br><em>One winner.</em></h1>
+        <p>Masuk ke meja eksklusif, adu strategi, dan rebut pot bersama teman-temanmu. Tanpa bandar. Murni antar pemain.</p>
+        <div class="hero-stats"><div><b>7</b><span>MAX PLAYERS</span></div><div><b>21</b><span>THE TARGET</span></div><div><b>♛</b><span>WINNER TAKES ALL</span></div></div>
+      </div>
+      <div class="auth-card panel">
+        <div class="tabs"><button class="tab active" data-tab="login">Masuk</button><button class="tab" data-tab="register">Daftar akun</button></div>
+        <div class="card-heading"><span class="gold-icon">♣</span><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Masuk untuk bergabung ke meja.</p></div>
+        <form id="authForm">
+          <label>USERNAME<input id="username" autocomplete="username" minlength="3" maxlength="18" required placeholder="contoh: player21"></label>
+          <label>PASSWORD<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Minimal 8 karakter"></label>
+          <button class="btn primary full" type="submit" id="authSubmit">Masuk ke meja <span>→</span></button>
+        </form>
+        <p class="form-note">Akun baru mendapat <b>1.000 poin virtual</b>. Tidak ada uang asli.</p>
+        <div id="authError" class="notice error hidden"></div>
+      </div>
+    </section>
+
+    <section id="lobbyView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow"><span></span> MEMBER LOUNGE</div><h1>Good evening, <em id="welcomeName">Player</em></h1><p>Pilih meja atau buat private room bersama temanmu.</p></div><div class="wallet"><span>YOUR BALANCE</span><b id="walletPoints">1,000 <small>PTS</small></b></div></div>
+      <div class="lobby-grid">
+        <div class="panel action-panel"><div class="section-kicker">01 / CREATE TABLE</div><h2>Buat meja baru</h2><p>Jadilah host dan undang hingga 6 pemain lainnya.</p><label>Taruhan per pemain<select id="wager"><option value="50">50 poin</option><option value="100" selected>100 poin</option><option value="250">250 poin</option><option value="500">500 poin</option><option value="1000">1.000 poin</option></select></label><button id="createRoom" class="btn primary full">Buat private room <span>＋</span></button></div>
+        <div class="panel action-panel"><div class="section-kicker">02 / JOIN TABLE</div><h2>Gabung meja</h2><p>Masukkan kode room dari teman yang menjadi host.</p><label>KODE ROOM<input id="roomCode" maxlength="6" placeholder="ABC123" class="code-input"></label><button id="joinRoom" class="btn secondary full">Gabung permainan <span>→</span></button></div>
+      </div>
+      <div class="below-grid">
+        <div class="panel data-panel"><div class="panel-title"><div><div class="section-kicker">HALL OF FAME</div><h3>Leaderboard</h3></div><span class="crown">♛</span></div><div id="leaderboard" class="data-list"><p class="muted">Memuat leaderboard...</p></div></div>
+        <div class="panel data-panel"><div class="panel-title"><div><div class="section-kicker">YOUR ACTIVITY</div><h3>Riwayat permainan</h3></div><span class="history-icon">◷</span></div><div id="history" class="data-list"><p class="muted">Memuat riwayat...</p></div></div>
+      </div>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="game-heading"><div><div class="eyebrow"><span></span> PRIVATE TABLE</div><h1>Royal <em>Blackjack</em></h1><p>Room <b id="gameRoomCode">------</b> · Bagikan kode ini ke temanmu</p></div><div class="game-head-actions"><div class="pot-pill"><span>TABLE POT</span><b id="potValue">0 PTS</b></div><button id="leaveRoom" class="btn ghost">Keluar meja</button></div></div>
+      <div class="table-wrap">
+        <div class="table-felt">
+          <div class="felt-decoration"></div><div class="table-center"><div class="table-brand">ROYAL <span>21</span></div><div id="tableStatus" class="table-status">MENUNGGU PEMAIN</div><div id="tableMessage" class="table-message">Semua pemain harus Ready sebelum host memulai.</div><div class="table-rule">BLACKJACK PAYS PLAYER-TO-PLAYER · NO DEALER</div></div>
+          <div id="seats" class="seats"></div>
+        </div>
+      </div>
+      <div class="game-bottom">
+        <div class="panel player-panel"><div class="section-kicker">YOUR ACTION</div><div id="turnMessage">Menunggu pemain lain...</div><div class="controls"><button id="readyBtn" class="btn secondary">I'm Ready</button><button id="startBtn" class="btn primary hidden">Mulai ronde <span>→</span></button><button id="hitBtn" class="btn primary hidden">Hit +</button><button id="standBtn" class="btn secondary hidden">Stand</button><button id="doubleBtn" class="btn gold hidden">Double ×2</button><button id="nextBtn" class="btn primary hidden">Ronde berikutnya →</button></div></div>
+        <div class="panel rules-panel"><div class="section-kicker">TABLE RULES</div><div class="rule-grid"><div><b>21</b><span>Target nilai</span></div><div><b>7</b><span>Max pemain</span></div><div><b>♛</b><span>Tanpa bandar</span></div></div><p>Nilai tertinggi di bawah atau sama dengan 21 menang. Jika seri, keuntungan dari taruhan pemain yang kalah dibagi rata. Jika semua Bust, taruhan dikembalikan.</p></div>
+      </div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <footer>ROYAL 21 <span>·</span> PLAY SMART. PLAY FAIR. <span class="disclaimer">Virtual points only — no real-money gambling.</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

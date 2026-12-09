@@ -1,0 +1,43 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "blackjack-multiplayer",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-09",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "blackjack-db",
+			"database_id": "a21aa71d-fd64-455a-a19f-20fcbf3bf72a"
+		},
+		{
+			"binding": "blackjack_db",
+			"database_name": "blackjack-db",
+			"database_id": "a21aa71d-fd64-455a-a19f-20fcbf3bf72a",
+			"remote": true
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "ROOMS",
+				"class_name": "BlackjackRoom"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"BlackjackRoom"
+			]
+		}
+	]
+}
