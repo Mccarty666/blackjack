@@ -93,3 +93,4 @@ Buka URL `*.workers.dev` yang diberikan Wrangler. Frontend di-serve melalui Work
 - **D1 Migration Error**: Pastikan database D1 sudah dibuat (`npx wrangler d1 create ...`) dan `wrangler.jsonc` sudah update ID database-nya.
 - **WebSocket connection failed**: Pastikan URL di frontend diarahkan ke URL backend (WSS jika HTTPS).
 
+commit 1
