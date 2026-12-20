@@ -94,3 +94,4 @@ Buka URL `*.workers.dev` yang diberikan Wrangler. Frontend di-serve melalui Work
 - **WebSocket connection failed**: Pastikan URL di frontend diarahkan ke URL backend (WSS jika HTTPS).
 
 commit 1
+commit 2
