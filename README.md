@@ -87,3 +87,9 @@ Buka URL `*.workers.dev` yang diberikan Wrangler. Frontend di-serve melalui Work
 - Tambahkan rate limiting, CAPTCHA/anti-bot, validasi email atau mekanisme reset password sebelum membuka registrasi publik.
 - Saldo awal dan saldo permainan disimpan di D1. Hindari mengubah saldo secara manual tanpa audit.
 - Penggunaan poin virtual tidak menjamin layanan bebas biaya tanpa batas; tetap ikuti kuota Cloudflare Free.
+
+## Troubleshooting
+- **`wrangler` command not found**: Pastikan npm sudah terinstal dan tambahkan node_modules/.bin ke PATH, atau gunakan `npx wrangler`.
+- **D1 Migration Error**: Pastikan database D1 sudah dibuat (`npx wrangler d1 create ...`) dan `wrangler.jsonc` sudah update ID database-nya.
+- **WebSocket connection failed**: Pastikan URL di frontend diarahkan ke URL backend (WSS jika HTTPS).
+
